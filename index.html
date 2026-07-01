@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Our Memories｜我們的回憶</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff7aa8" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="home" class="screen active">
+      <div class="hero-card glass">
+        <p class="eyebrow">Our Memories v1.0</p>
+        <h1>我們的回憶 <span>♡</span></h1>
+        <p class="sub">用聊天、照片和小細節做成只屬於你們的情侶回憶遊戲。</p>
+        <div class="days-card">
+          <span>一起走過</span>
+          <strong id="daysTogether">--</strong>
+          <span>天</span>
+        </div>
+        <button class="primary" id="startGameBtn">開始默契挑戰</button>
+      </div>
+
+      <div class="quick-grid">
+        <button class="mini-card" data-tab="timeline">📖<span>回憶時間軸</span></button>
+        <button class="mini-card" data-tab="album">📷<span>回憶相簿</span></button>
+        <button class="mini-card" data-tab="achievements">🏆<span>成就館</span></button>
+        <button class="mini-card" data-tab="stats">📊<span>戀愛統計</span></button>
+      </div>
+
+      <section class="card">
+        <h2>今日一句</h2>
+        <p class="quote">「謝謝你出現在我的世界，讓我每天都有期待的理由。」</p>
+      </section>
+    </section>
+
+    <section id="game" class="screen">
+      <header class="topbar">
+        <button class="icon-btn" data-tab="home">‹</button>
+        <div>
+          <p class="eyebrow">默契挑戰</p>
+          <h2 id="questionCounter">第 1 題</h2>
+        </div>
+        <div class="timer" id="timer">20</div>
+      </header>
+
+      <div class="progress"><span id="progressBar"></span></div>
+
+      <article class="quiz-card card">
+        <p class="tag" id="questionTag">回憶題</p>
+        <h1 id="questionText">題目載入中…</h1>
+        <img id="questionImage" class="question-image hidden" alt="回憶照片" />
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </article>
+
+      <div class="game-actions">
+        <button class="soft" id="hintBtn">提示 <small id="hintLeft">3</small></button>
+        <button class="soft" id="skipBtn">跳過 <small id="skipLeft">3</small></button>
+        <button class="primary" id="submitBtn">提交答案</button>
+        <button class="primary hidden" id="nextBtn">下一題</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="result-card glass">
+        <p class="eyebrow">挑戰完成</p>
+        <h1 id="scoreText">0 / 20</h1>
+        <p id="scoreMessage">你們的回憶正在載入愛心。</p>
+        <div class="badge-row" id="earnedBadges"></div>
+        <button class="primary" id="playAgainBtn">再玩一次</button>
+        <button class="soft full" data-tab="timeline">看回憶時間軸</button>
+      </div>
+    </section>
+
+    <section id="timeline" class="screen">
+      <header class="plain-header">
+        <button class="icon-btn" data-tab="home">‹</button>
+        <h1>回憶時間軸</h1>
+      </header>
+      <div id="timelineList" class="timeline-list"></div>
+    </section>
+
+    <section id="album" class="screen">
+      <header class="plain-header">
+        <button class="icon-btn" data-tab="home">‹</button>
+        <h1>回憶相簿</h1>
+      </header>
+      <article class="photo-card card legendary">
+        <img src="assets/first-photo.jpeg" alt="認識後的第一張合照" />
+        <div class="photo-caption">
+          <p class="tag">Legendary Photo #0001</p>
+          <h2>認識後的第一張合照</h2>
+          <p>故事開始，不一定是在告白那天，而是在願意站進同一個畫面裡的那一刻。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="achievements" class="screen">
+      <header class="plain-header">
+        <button class="icon-btn" data-tab="home">‹</button>
+        <h1>成就館</h1>
+      </header>
+      <div id="achievementList" class="achievement-list"></div>
+    </section>
+
+    <section id="stats" class="screen">
+      <header class="plain-header">
+        <button class="icon-btn" data-tab="home">‹</button>
+        <h1>戀愛統計</h1>
+      </header>
+      <div class="stats-grid" id="statsGrid"></div>
+      <section class="card">
+        <h2>目前資料版本</h2>
+        <p class="muted">v1.0｜依目前提供的 LINE 紀錄與第一張合照建立。下次上傳新紀錄時會做增量更新，不重建。</p>
+      </section>
+    </section>
+
+    <nav class="bottom-nav">
+      <button data-tab="home" class="active">♡<span>首頁</span></button>
+      <button data-tab="game">🎮<span>遊戲</span></button>
+      <button data-tab="timeline">📖<span>時間軸</span></button>
+      <button data-tab="album">📷<span>相簿</span></button>
+      <button data-tab="stats">📊<span>統計</span></button>
+    </nav>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }</script>
+</body>
+</html>

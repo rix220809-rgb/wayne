@@ -1,0 +1,12 @@
+{
+  "name": "Our Memories｜我們的回憶",
+  "short_name": "Memories",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#ff7aa8",
+  "description": "Rix 與懷寶的專屬情侶回憶遊戲網站",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
